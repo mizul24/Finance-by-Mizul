@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,maximum-scale=1.0"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Finvault"/>
+<meta name="theme-color" content="#f5f2ec"/>
+<title>FINVAULT</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f2ec;
+  --bg2:#ede9e0;
+  --bg3:#e5e0d5;
+  --white:#fdfcf9;
+  --ink:#1a1714;
+  --ink2:#4a453d;
+  --ink3:#9a9288;
+  --ink4:#c8c0b4;
+  --green:#1d6b4e;
+  --green-light:#e8f4ef;
+  --green-mid:#2d8a64;
+  --red:#c0392b;
+  --red-light:#fdf0ee;
+  --red-mid:#d9534f;
+  --gold:#b8873a;
+  --gold-light:#fdf6e7;
+  --border:#ddd8ce;
+  --border2:#ccc6ba;
+  --shadow:0 1px 3px rgba(26,23,20,0.08),0 4px 16px rgba(26,23,20,0.04);
+  --shadow-lg:0 8px 32px rgba(26,23,20,0.12),0 2px 8px rgba(26,23,20,0.06);
+  --font-serif:'Instrument Serif',Georgia,serif;
+  --font-mono:'Geist Mono',monospace;
+  --font-sans:'Geist',sans-serif;
+  --radius:14px;
+  --radius-sm:8px;
+}
+
+html,body{width:100%;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pop{0%{transform:scale(0.94);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* ── PAGES ── */
+.page{display:none;position:fixed;inset:0;z-index:10;overflow-y:auto}
+.page.active{display:flex}
+
+/* ── LOGIN ── */
+#page-login{
+  align-items:center;justify-content:center;
+  background:var(--bg);
+}
+
+/* decorative bg */
+#page-login::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(29,107,78,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(192,57,43,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 60% 10%, rgba(184,135,58,0.05) 0%, transparent 40%);
+  pointer-events:none;
+}
+
+.login-container{
+  width:100%;max-width:420px;padding:1.5rem;
+  animation:fadeUp 0.5s ease both;
+  position:relative;
+}
+.login-wordmark{
+  text-align:center;margin-bottom:2rem;
+}
+.login-logo-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:56px;height:56px;border-radius:16px;
+  background:var(--ink);margin-bottom:1rem;
+  animation:float 4s ease infinite;
+}
+.login-logo-wrap svg{width:28px;height:28px}
+.login-wordmark h1{
+  font-family:var(--font-serif);font-size:32px;
+  color:var(--ink);letter-spacing:-0.01em;font-style:italic;
+}
+.login-wordmark p{
+  font-size:12px;color:var(--ink3);letter-spacing:0.12em;
+  text-transform:uppercase;font-family:var(--font-mono);margin-top:4px;
+}
+
+.login-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:2rem;box-shadow:var(--shadow-lg);
+}
+.login-tabs{
+  display:flex;gap:2px;background:var(--bg);
+  border-radius:10px;padding:3px;margin-bottom:1.75rem;
+}
+.l-tab{
+  flex:1;padding:9px;text-align:center;font-size:13px;font-weight:500;
+  border-radius:8px;cursor:pointer;transition:all 0.2s;
+  font-family:var(--font-sans);color:var(--ink3);border:none;background:none;
+}
+.l-tab.active{background:var(--white);color:var(--ink);box-shadow:0 1px 4px rgba(26,23,20,0.1)}
+
+.f-label{
+  display:block;font-size:11px;color:var(--ink3);
+  letter-spacing:0.1em;text-transform:uppercase;
+  font-family:var(--font-mono);margin-bottom:7px;
+}
+.f-wrap{position:relative;margin-bottom:1rem}
+.f-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink4);font-size:15px;pointer-events:none}
+.f-inp{
+  width:100%;padding:12px 13px 12px 40px;
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--radius-sm);font-size:14px;color:var(--ink);
+  font-family:var(--font-sans);outline:none;transition:all 0.2s;
+}
+.f-inp:focus{border-color:var(--ink);background:var(--white);box-shadow:0 0 0 3px rgba(26,23,20,0.06)}
+.f-inp::placeholder{color:var(--ink4)}
+
+.btn-login{
+  width:100%;padding:13px;border:none;border-radius:10px;
+  background:var(--ink);color:var(--bg);
+  font-size:13px;font-weight:600;font-family:var(--font-sans);
+  letter-spacing:0.04em;cursor:pointer;transition:all 0.2s;
+}
+.btn-login:hover{background:#2d2924;transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,23,20,0.2)}
+.btn-login:active{transform:none}
+
+.login-err{
+  background:var(--red-light);border:1px solid rgba(192,57,43,0.2);
+  border-radius:8px;padding:10px 13px;font-size:12.5px;color:var(--red);
+  margin-bottom:1rem;display:none;font-family:var(--font-mono);
+}
+.login-err.show{display:block;animation:pop 0.2s ease}
+
+.login-note{
+  text-align:center;margin-top:1.25rem;
+  font-size:11px;color:var(--ink4);font-family:var(--font-mono);
+  letter-spacing:0.06em;
+}
+
+/* ── APP LAYOUT ── */
+#page-app{display:none;flex-direction:row;height:100vh}
+#page-app.active{display:flex}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:230px;flex-shrink:0;
+  background:var(--white);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:0;
+  overflow:hidden;
+}
+.sb-top{padding:1.5rem 1.25rem 1rem;border-bottom:1px solid var(--border)}
+.sb-brand{display:flex;align-items:center;gap:10px}
+.sb-logo{
+  width:34px;height:34px;background:var(--ink);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sb-logo svg{width:17px;height:17px}
+.sb-name{font-family:var(--font-serif);font-size:20px;color:var(--ink);font-style:italic;letter-spacing:-0.01em}
+
+.sb-nav{padding:1rem 0.75rem;flex:1;overflow-y:auto}
+.sb-section{
+  font-size:10px;color:var(--ink4);letter-spacing:0.14em;
+  text-transform:uppercase;font-family:var(--font-mono);
+  padding:0 0.5rem;margin:1rem 0 0.4rem;
+}
+.sb-section:first-child{margin-top:0}
+
+.nav-it{
+  display:flex;align-items:center;gap:9px;padding:9px 12px;
+  border-radius:var(--radius-sm);cursor:pointer;transition:all 0.15s;
+  font-size:13.5px;color:var(--ink2);font-weight:450;margin-bottom:1px;
+  border:1px solid transparent;
+}
+.nav-it:hover{background:var(--bg);color:var(--ink)}
+.nav-it.active{background:var(--bg);color:var(--ink);border-color:var(--border);font-weight:500}
+.nav-it .ni-icon{width:15px;height:15px;flex-shrink:0;opacity:0.7}
+.nav-it.active .ni-icon{opacity:1}
+.ni-badge{
+  margin-left:auto;font-size:10px;font-family:var(--font-mono);
+  background:var(--green);color:white;padding:2px 6px;border-radius:4px;
+}
+
+.sb-bottom{padding:0.75rem;border-top:1px solid var(--border)}
+.sb-user{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:10px;background:var(--bg);border:1px solid var(--border);
+  cursor:pointer;transition:all 0.15s;
+}
+.sb-user:hover{background:var(--bg2)}
+.sb-av{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--ink);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;font-family:var(--font-mono);flex-shrink:0;
+}
+.sb-uname{font-size:13px;font-weight:500;color:var(--ink)}
+.sb-role{font-size:10.5px;color:var(--ink3);font-family:var(--font-mono)}
+.sb-logout{margin-left:auto;color:var(--ink4);font-size:14px;transition:color 0.15s}
+.sb-user:hover .sb-logout{color:var(--red)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.topbar{
+  padding:1rem 1.75rem;display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:5;
+}
+.tb-left{}
+.tb-title{font-family:var(--font-serif);font-size:22px;color:var(--ink);font-style:italic}
+.tb-sub{font-size:11.5px;color:var(--ink3);font-family:var(--font-mono);margin-top:2px}
+.tb-right{display:flex;align-items:center;gap:10px}
+.tb-date{
+  font-size:11px;font-family:var(--font-mono);color:var(--ink3);
+  background:var(--white);border:1px solid var(--border);
+  padding:6px 12px;border-radius:6px;
+}
+.tb-live{
+  display:flex;align-items:center;gap:5px;
+  font-size:10.5px;font-family:var(--font-mono);color:var(--green);
+  background:var(--green-light);border:1px solid rgba(29,107,78,0.15);
+  padding:5px 10px;border-radius:6px;
+}
+.tb-live::before{
+  content:'';width:5px;height:5px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 2s ease infinite;
+}
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+.content{padding:1.75rem;flex:1;overflow-y:auto}
+
+/* ── VIEWS ── */
+.view{display:none;animation:fadeUp 0.3s ease both}
+.view.active{display:block}
+
+/* ── METRICS ── */
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.mc{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem 1.25rem 1rem;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.mc:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.mc-stripe{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:var(--radius) var(--radius) 0 0;
+}
+.mc-stripe.green{background:linear-gradient(90deg,var(--green),var(--green-mid))}
+.mc-stripe.red{background:linear-gradient(90deg,var(--red),var(--red-mid))}
+.mc-stripe.gold{background:linear-gradient(90deg,var(--gold),#d4a855)}
+.mc-label{
+  font-size:10.5px;color:var(--ink3);letter-spacing:0.12em;
+  text-transform:uppercase;font-family:var(--font-mono);margin-bottom:0.6rem;
+}
+.mc-value{
+  font-family:var(--font-serif);font-size:28px;color:var(--ink);
+  line-height:1;margin-bottom:4px;
+}
+.mc-value.green{color:var(--green)}
+.mc-value.red{color:var(--red)}
+.mc-value.gold{color:var(--gold)}
+.mc-sub{font-size:11.5px;color:var(--ink3);font-family:var(--font-mono)}
+
+/* ── RECENT TX ── */
+.card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem;
+}
+.card-title{
+  font-size:11px;color:var(--ink3);letter-spacing:0.12em;
+  text-transform:uppercase;font-family:var(--font-mono);
+  margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between;
+}
+.card-title a{
+  color:var(--ink3);text-decoration:none;font-size:11px;
+  display:flex;align-items:center;gap:4px;cursor:pointer;
+  transition:color 0.15s;
+}
+.card-title a:hover{color:var(--green)}
+
+/* ── TX ITEM ── */
+.tx-list{display:flex;flex-direction:column;gap:4px}
+.tx{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;
+  border-radius:10px;transition:all 0.15s;
+}
+.tx:hover{background:var(--bg)}
+.tx-icon{
+  width:38px;height:38px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.tx-icon.in{background:var(--green-light)}
+.tx-icon.out{background:var(--red-light)}
+.tx-body{flex:1;min-width:0}
+.tx-cat{font-size:13.5px;font-weight:500;color:var(--ink)}
+.tx-note{font-size:11.5px;color:var(--ink3);font-family:var(--font-mono);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-right{text-align:right;flex-shrink:0}
+.tx-amt{font-size:14px;font-weight:600;font-family:var(--font-mono)}
+.tx-amt.in{color:var(--green)}
+.tx-amt.out{color:var(--red)}
+.tx-dt{font-size:10.5px;color:var(--ink4);font-family:var(--font-mono);margin-top:2px}
+.tx-del{
+  background:none;border:none;cursor:pointer;color:var(--ink4);
+  width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:all 0.15s;opacity:0;flex-shrink:0;
+}
+.tx:hover .tx-del{opacity:1}
+.tx-del:hover{background:var(--red-light);color:var(--red)}
+
+.empty{
+  padding:3rem 1rem;text-align:center;
+  color:var(--ink4);font-family:var(--font-mono);font-size:12px;
+}
+.empty-ico{display:block;font-size:36px;margin-bottom:0.75rem;opacity:0.4}
+
+/* ── CATAT ── */
+.form-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.5rem;margin-bottom:1.25rem;
+}
+.form-title{
+  font-family:var(--font-serif);font-size:18px;font-style:italic;
+  color:var(--ink);margin-bottom:1.25rem;
+}
+
+.type-toggle{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin-bottom:1.5rem;
+  background:var(--bg);border-radius:10px;padding:5px;
+}
+.type-btn{
+  padding:11px;text-align:center;border-radius:8px;
+  cursor:pointer;border:none;background:transparent;
+  font-size:13.5px;font-weight:500;font-family:var(--font-sans);
+  color:var(--ink3);transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.type-btn.sel-in{
+  background:var(--white);color:var(--green);
+  box-shadow:0 1px 4px rgba(26,23,20,0.08);
+  border:1px solid rgba(29,107,78,0.2);
+}
+.type-btn.sel-out{
+  background:var(--white);color:var(--red);
+  box-shadow:0 1px 4px rgba(26,23,20,0.08);
+  border:1px solid rgba(192,57,43,0.2);
+}
+
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg-label{font-size:11px;color:var(--ink3);letter-spacing:0.1em;text-transform:uppercase;font-family:var(--font-mono)}
+.fg-in,.fg-sel,.fg-ta{
+  padding:11px 13px;background:var(--bg);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  font-size:14px;color:var(--ink);font-family:var(--font-sans);
+  outline:none;transition:all 0.2s;width:100%;
+}
+.fg-in:focus,.fg-sel:focus,.fg-ta:focus{
+  border-color:var(--ink);background:var(--white);
+  box-shadow:0 0 0 3px rgba(26,23,20,0.06);
+}
+.fg-in::placeholder,.fg-ta::placeholder{color:var(--ink4)}
+.fg-sel{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9288' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:32px;
+}
+.fg-sel option{background:var(--white)}
+.fg-ta{resize:none;height:72px;font-size:13.5px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+
+.btn-submit{
+  width:100%;padding:13px;border:none;border-radius:10px;
+  background:var(--ink);color:var(--bg);
+  font-size:13.5px;font-weight:600;font-family:var(--font-sans);
+  letter-spacing:0.03em;cursor:pointer;transition:all 0.2s;
+}
+.btn-submit:hover{background:#2d2924;transform:translateY(-1px);box-shadow:0 4px 16px rgba(26,23,20,0.2)}
+.btn-submit.btn-green{background:var(--green);color:white}
+.btn-submit.btn-green:hover{background:var(--green-mid);box-shadow:0 4px 16px rgba(29,107,78,0.3)}
+.btn-submit.btn-red{background:var(--red);color:white}
+.btn-submit.btn-red:hover{background:var(--red-mid);box-shadow:0 4px 16px rgba(192,57,43,0.3)}
+
+/* ── REPORT ── */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cat-row:last-child{margin-bottom:0}
+.cat-name{font-size:12.5px;color:var(--ink2);min-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-track{flex:1;height:5px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.cat-fill{height:100%;border-radius:3px;transition:width 0.7s cubic-bezier(.4,0,.2,1)}
+.cat-fill.green{background:linear-gradient(90deg,var(--green),var(--green-mid))}
+.cat-fill.red{background:linear-gradient(90deg,var(--red),var(--red-mid))}
+.cat-val{font-size:11px;font-family:var(--font-mono);color:var(--ink3);min-width:80px;text-align:right}
+
+.budget-bar-track{height:7px;background:var(--bg2);border-radius:4px;overflow:hidden;margin:10px 0 6px}
+.budget-bar-fill{height:100%;border-radius:4px;transition:width 0.7s cubic-bezier(.4,0,.2,1)}
+.budget-meta{display:flex;justify-content:space-between;font-size:11.5px;font-family:var(--font-mono);color:var(--ink3)}
+
+.summary-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--border);font-size:13.5px;
+}
+.summary-row:last-child{border-bottom:none}
+.s-label{color:var(--ink3);font-family:var(--font-mono);font-size:12px}
+.s-val{font-weight:600;font-family:var(--font-mono);color:var(--ink)}
+.s-val.green{color:var(--green)}
+.s-val.red{color:var(--red)}
+.s-val.gold{color:var(--gold)}
+
+/* ── SETTINGS ── */
+.setting-section{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem;margin-bottom:0.875rem;
+}
+.st-title{
+  font-size:11px;font-family:var(--font-mono);letter-spacing:0.12em;
+  color:var(--ink3);text-transform:uppercase;margin-bottom:1rem;
+}
+.cat-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cat-chip{
+  display:flex;align-items:center;gap:5px;padding:5px 10px;
+  border:1px solid var(--border);border-radius:20px;font-size:12px;
+  color:var(--ink2);background:var(--bg);font-family:var(--font-mono);
+}
+.chip-del{
+  background:none;border:none;cursor:pointer;color:var(--ink4);
+  font-size:13px;line-height:1;transition:color 0.15s;padding:0;
+}
+.chip-del:hover{color:var(--red)}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.add-row input{
+  flex:1;padding:9px 12px;background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;
+  font-size:12.5px;color:var(--ink);font-family:var(--font-mono);outline:none;
+  transition:all 0.2s;
+}
+.add-row input:focus{border-color:var(--ink);background:var(--white)}
+.add-row input::placeholder{color:var(--ink4)}
+.add-row button{
+  padding:9px 14px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:8px;font-size:12px;color:var(--ink2);cursor:pointer;
+  font-family:var(--font-mono);transition:all 0.15s;white-space:nowrap;
+}
+.add-row button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.budget-row{display:flex;gap:8px}
+.budget-row input{
+  flex:1;padding:10px 13px;background:var(--bg);
+  border:1px solid var(--border);border-radius:8px;
+  font-size:13.5px;color:var(--ink);font-family:var(--font-mono);outline:none;
+  transition:all 0.2s;
+}
+.budget-row input:focus{border-color:var(--ink);background:var(--white)}
+.budget-row button{
+  padding:10px 18px;background:var(--ink);border:1px solid var(--ink);
+  border-radius:8px;font-size:12.5px;color:var(--bg);cursor:pointer;
+  font-family:var(--font-mono);transition:all 0.15s;
+}
+.budget-row button:hover{background:#2d2924}
+
+.danger-btn{
+  padding:11px 20px;background:var(--red-light);border:1px solid rgba(192,57,43,0.2);
+  border-radius:8px;font-size:13px;color:var(--red);cursor:pointer;
+  font-family:var(--font-sans);font-weight:500;transition:all 0.15s;
+}
+.danger-btn:hover{background:var(--red);color:white;border-color:var(--red)}
+
+/* ── KETERANGAN BAR ── */
+.ket-bar{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:var(--white);border:1px solid var(--border);border-radius:10px;
+  margin-bottom:1.25rem;
+}
+.ket-bar label{font-size:10px;color:var(--ink4);font-family:var(--font-mono);letter-spacing:0.1em;white-space:nowrap;text-transform:uppercase}
+.ket-bar input{
+  flex:1;background:transparent;border:none;outline:none;
+  font-size:13.5px;color:var(--ink);font-family:var(--font-sans);
+}
+.ket-bar input::placeholder{color:var(--ink4)}
+
+/* ── LOADER ── */
+.loader{
+  position:fixed;inset:0;background:var(--bg);z-index:999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+}
+.loader-ring{
+  width:40px;height:40px;border-radius:50%;
+  border:2px solid var(--border2);border-top-color:var(--ink);
+  animation:spin 0.75s linear infinite;
+}
+.loader-text{font-family:var(--font-mono);font-size:11px;color:var(--ink3);letter-spacing:0.15em}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--ink);border-radius:10px;padding:11px 16px;
+  font-size:13px;color:var(--bg);font-family:var(--font-mono);
+  box-shadow:var(--shadow-lg);
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:all 0.22s;z-index:9999;
+  display:flex;align-items:center;gap:8px;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.toast-dot.green{background:var(--green)}
+.toast-dot.red{background:var(--red-mid)}
+.toast-dot.gold{background:var(--gold)}
+
+/* ── FILTER BAR ── */
+.filter-bar{
+  display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap;
+}
+.filter-btn{
+  padding:6px 14px;border-radius:20px;font-size:12px;
+  border:1px solid var(--border);background:var(--white);color:var(--ink3);
+  cursor:pointer;font-family:var(--font-mono);transition:all 0.15s;
+}
+.filter-btn:hover{border-color:var(--ink2);color:var(--ink)}
+.filter-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .metrics-row{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .report-grid{grid-template-columns:1fr}
+  .content{padding:1rem}
+  .topbar{padding:0.875rem 1rem}
+}
+@media(max-width:500px){
+  .metrics-row{grid-template-columns:1fr}
+}
+
+/* ══════════════════════════════════════
+   MOBILE LAYOUT (≤ 640px)
+   Bottom navigation, safe areas, touch
+══════════════════════════════════════ */
+@media(max-width:640px){
+
+  /* iOS safe area support */
+  :root{
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html,body{overflow:hidden;height:100%;height:100dvh}
+
+  /* ── LOGIN ── */
+  .login-container{padding:1.25rem 1rem}
+  .login-wordmark{margin-bottom:1.5rem}
+  .login-logo-wrap{width:48px;height:48px;border-radius:14px}
+  .login-logo-wrap svg{width:22px;height:22px}
+  .login-wordmark h1{font-size:28px}
+  .login-card{padding:1.5rem 1.25rem;border-radius:18px}
+
+  /* ── PAGE APP: column stacked ── */
+  #page-app{flex-direction:column;height:100%;height:100dvh}
+
+  /* sidebar hidden on mobile */
+  .sidebar{display:none}
+
+  /* ── TOPBAR ── */
+  .main{padding-top:calc(var(--safe-top));overflow:hidden}
+  .topbar{
+    padding:calc(var(--safe-top) + 0.75rem) 1rem 0.75rem;
+    border-bottom:1px solid var(--border);
+  }
+  .tb-title{font-size:18px}
+  .tb-sub{font-size:10.5px}
+  .tb-date{display:none}
+  .tb-live{font-size:10px;padding:4px 8px}
+
+  /* ── CONTENT ── */
+  .content{
+    padding:1rem 1rem calc(80px + var(--safe-bottom));
+    flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+
+  /* ── METRICS ── */
+  .metrics-row{
+    grid-template-columns:1fr 1fr;
+    gap:0.625rem;margin-bottom:1rem;
+  }
+  /* Saldo bersih spans full width on mobile */
+  .metrics-row .mc:last-child{grid-column:1/-1}
+  .mc{padding:1rem 1rem 0.875rem}
+  .mc-value{font-size:22px}
+  .mc-label{font-size:10px}
+  .mc-sub{font-size:10.5px}
+
+  /* ── CARDS ── */
+  .card{border-radius:12px;padding:1rem}
+  .ket-bar{padding:9px 12px;border-radius:9px;margin-bottom:1rem}
+  .ket-bar input{font-size:13px}
+
+  /* ── TX ITEMS ── */
+  .tx{padding:10px 8px}
+  .tx-icon{width:34px;height:34px;border-radius:9px;font-size:14px}
+  .tx-cat{font-size:13px}
+  .tx-note{font-size:11px}
+  .tx-amt{font-size:13px}
+  .tx-dt{font-size:10px}
+  /* always show delete on mobile (no hover) */
+  .tx-del{opacity:1;width:32px;height:32px;font-size:13px}
+
+  /* ── FORM ── */
+  .form-card{padding:1.25rem;border-radius:14px}
+  .form-title{font-size:17px;margin-bottom:1rem}
+  .form-grid{grid-template-columns:1fr;gap:0.875rem;margin-bottom:0.875rem}
+  .type-toggle{gap:6px;padding:4px}
+  .type-btn{padding:10px;font-size:13px}
+  .fg-in,.fg-sel,.fg-ta{padding:12px 13px;font-size:14px}
+  .fg-ta{height:64px}
+  .btn-submit{padding:14px;font-size:14px;border-radius:12px}
+
+  /* ── REPORT ── */
+  .report-grid{grid-template-columns:1fr;gap:0.75rem;margin-bottom:0.75rem}
+  .cat-name{min-width:70px;font-size:12px}
+  .cat-val{min-width:70px;font-size:10.5px}
+
+  /* ── SETTINGS ── */
+  .setting-section{border-radius:12px;padding:1rem;margin-bottom:0.75rem}
+  .budget-row{flex-direction:column;gap:8px}
+  .budget-row button{width:100%;padding:12px}
+  .danger-btn{width:100%;padding:13px;text-align:center}
+  .add-row{flex-wrap:nowrap}
+
+  /* ── FILTER BAR ── */
+  .filter-bar{gap:6px;margin-bottom:0.875rem}
+  .filter-btn{padding:5px 12px;font-size:11.5px}
+
+  /* ── TOAST ── */
+  .toast{
+    bottom:calc(68px + var(--safe-bottom) + 10px);
+    right:1rem;left:1rem;
+    justify-content:center;
+    border-radius:12px;
+  }
+
+  /* ══ BOTTOM NAV ══ */
+  .mob-nav{
+    position:fixed;bottom:0;left:0;right:0;z-index:100;
+    background:var(--white);border-top:1px solid var(--border);
+    padding:8px 0 calc(var(--safe-bottom) + 4px);
+    display:flex;align-items:stretch;justify-content:space-around;
+    box-shadow:0 -4px 20px rgba(26,23,20,0.07);
+  }
+  .mn-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;flex:1;padding:4px 6px;cursor:pointer;
+    border:none;background:none;transition:all 0.15s;
+    -webkit-tap-highlight-color:transparent;min-height:48px;
+  }
+  .mn-item svg{width:20px;height:20px;stroke:var(--ink4);fill:none;stroke-width:1.8;transition:stroke 0.15s}
+  .mn-label{font-size:9.5px;font-family:var(--font-mono);color:var(--ink4);transition:color 0.15s;letter-spacing:0.04em}
+  .mn-item.active svg{stroke:var(--ink)}
+  .mn-item.active .mn-label{color:var(--ink);font-weight:500}
+  /* FAB-style center button for "Catat" */
+  .mn-fab{
+    position:relative;margin-top:-20px;
+  }
+  .mn-fab-inner{
+    width:50px;height:50px;border-radius:50%;
+    background:var(--ink);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 16px rgba(26,23,20,0.25);
+    transition:all 0.15s;border:3px solid var(--white);
+  }
+  .mn-fab-inner svg{stroke:var(--bg);width:20px;height:20px}
+  .mn-item.mn-fab.active .mn-fab-inner,
+  .mn-item.mn-fab:active .mn-fab-inner{
+    background:var(--green);
+    box-shadow:0 4px 16px rgba(29,107,78,0.35);
+  }
+  .mn-item.mn-fab .mn-label{color:var(--ink3)}
+}
+
+/* show bottom nav only on mobile */
+.mob-nav{display:none}
+@media(max-width:640px){.mob-nav{display:flex}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">MEMUAT FINVAULT...</div>
+</div>
+
+<!-- ═══════════ LOGIN ═══════════ -->
+<div class="page" id="page-login">
+  <div class="login-container">
+    <div class="login-wordmark">
+      <div class="login-logo-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f5f2ec" stroke-width="1.8">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h1>Finvault</h1>
+      <p>Personal Finance Intelligence</p>
+    </div>
+
+    <div class="login-card">
+      <div class="login-tabs">
+        <button class="l-tab active" id="tab-in" onclick="switchTab('login')">Masuk</button>
+        <button class="l-tab" id="tab-reg" onclick="switchTab('register')">Daftar</button>
+      </div>
+
+      <div class="login-err" id="lerr"><span id="lerr-msg"></span></div>
+
+      <div id="form-login">
+        <label class="f-label">Username</label>
+        <div class="f-wrap">
+          <span class="f-ico">◈</span>
+          <input class="f-inp" id="l-u" type="text" placeholder="Masukkan username" autocomplete="username"/>
+        </div>
+        <label class="f-label">Password</label>
+        <div class="f-wrap">
+          <span class="f-ico">◆</span>
+          <input class="f-inp" id="l-p" type="password" placeholder="Masukkan password" autocomplete="current-password"/>
+        </div>
+        <button class="btn-login" onclick="doLogin()">Masuk ke Vault →</button>
+      </div>
+
+      <div id="form-reg" style="display:none">
+        <label class="f-label">Username</label>
+        <div class="f-wrap">
+          <span class="f-ico">◈</span>
+          <input class="f-inp" id="r-u" type="text" placeholder="Buat username" autocomplete="username"/>
+        </div>
+        <label class="f-label">Password</label>
+        <div class="f-wrap">
+          <span class="f-ico">◆</span>
+          <input class="f-inp" id="r-p" type="password" placeholder="Buat password" autocomplete="new-password"/>
+        </div>
+        <label class="f-label">Konfirmasi Password</label>
+        <div class="f-wrap">
+          <span class="f-ico">◆</span>
+          <input class="f-inp" id="r-p2" type="password" placeholder="Ulangi password" autocomplete="new-password"/>
+        </div>
+        <button class="btn-login" onclick="doRegister()">Buat Akun →</button>
+      </div>
+
+      <div class="login-note">Data tersimpan lokal · Privat &amp; Aman</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div class="page" id="page-app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-brand">
+        <div class="sb-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#f5f2ec" stroke-width="1.8">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="sb-name">Finvault</span>
+      </div>
+    </div>
+
+    <div class="sb-nav">
+      <div class="sb-section">Utama</div>
+      <div class="nav-it active" onclick="goView('dashboard',this)">
+        <svg class="ni-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dasbor
+      </div>
+      <div class="nav-it" onclick="goView('catat',this)">
+        <svg class="ni-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Catat Transaksi
+      </div>
+      <div class="nav-it" onclick="goView('riwayat',this)">
+        <svg class="ni-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>
+        Riwayat
+      </div>
+      <div class="nav-it" onclick="goView('laporan',this)">
+        <svg class="ni-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Laporan
+      </div>
+
+      <div class="sb-section">Akun</div>
+      <div class="nav-it" onclick="goView('pengaturan',this)">
+        <svg class="ni-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Pengaturan
+      </div>
+    </div>
+
+    <div class="sb-bottom">
+      <div class="sb-user" onclick="doLogout()">
+        <div class="sb-av" id="sb-av">?</div>
+        <div>
+          <div class="sb-uname" id="sb-uname">—</div>
+          <div class="sb-role">Akun Pribadi</div>
+        </div>
+        <div class="sb-logout">→</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div class="tb-left">
+        <div class="tb-title" id="tb-title">Dasbor</div>
+        <div class="tb-sub" id="tb-sub">Ringkasan keuangan bulan ini</div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-date" id="tb-date">—</div>
+        <div class="tb-live">Aktif</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="view active" id="view-dashboard">
+        <div class="ket-bar">
+          <label>Catatan</label>
+          <input id="ket-inp" placeholder="Tambahkan keterangan (contoh: Keuangan Keluarga Mei 2025)..." oninput="saveKet()"/>
+        </div>
+
+        <div class="metrics-row">
+          <div class="mc">
+            <div class="mc-stripe green"></div>
+            <div class="mc-label">Pemasukan</div>
+            <div class="mc-value green" id="m-in">Rp 0</div>
+            <div class="mc-sub" id="m-in-ct">0 transaksi</div>
+          </div>
+          <div class="mc">
+            <div class="mc-stripe red"></div>
+            <div class="mc-label">Pengeluaran</div>
+            <div class="mc-value red" id="m-out">Rp 0</div>
+            <div class="mc-sub" id="m-out-ct">0 transaksi</div>
+          </div>
+          <div class="mc">
+            <div class="mc-stripe gold"></div>
+            <div class="mc-label">Saldo Bersih</div>
+            <div class="mc-value" id="m-saldo">Rp 0</div>
+            <div class="mc-sub" id="m-saldo-lbl">bulan ini</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Transaksi Terakhir</span>
+            <a onclick="goView('riwayat',null)">Lihat semua →</a>
+          </div>
+          <div class="tx-list" id="dash-txlist"></div>
+          <div class="empty" id="dash-empty" style="display:none">
+            <span class="empty-ico">📋</span>
+            Belum ada transaksi dicatat
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CATAT ── -->
+      <div class="view" id="view-catat">
+        <div class="form-card">
+          <div class="form-title">Catat Transaksi Baru</div>
+          <div class="type-toggle">
+            <button class="type-btn sel-in" id="btn-in" onclick="setType('pemasukan')">↑ Pemasukan</button>
+            <button class="type-btn" id="btn-out" onclick="setType('pengeluaran')">↓ Pengeluaran</button>
+          </div>
+          <div class="form-grid">
+            <div class="fg">
+              <label class="fg-label">Jumlah (Rp)</label>
+              <input class="fg-in" id="f-amt" type="number" placeholder="500000" min="0"/>
+            </div>
+            <div class="fg">
+              <label class="fg-label">Kategori</label>
+              <select class="fg-sel" id="f-cat"></select>
+            </div>
+          </div>
+          <div class="fg" style="margin-bottom:1rem">
+            <label class="fg-label">Catatan (opsional)</label>
+            <textarea class="fg-ta" id="f-note" placeholder="Keterangan transaksi..."></textarea>
+          </div>
+          <button class="btn-submit btn-green" id="btn-save" onclick="addTx()">Simpan Transaksi</button>
+        </div>
+      </div>
+
+      <!-- ── RIWAYAT ── -->
+      <div class="view" id="view-riwayat">
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-btn active" onclick="setFilter('semua',this)">Semua</button>
+          <button class="filter-btn" onclick="setFilter('pemasukan',this)">↑ Pemasukan</button>
+          <button class="filter-btn" onclick="setFilter('pengeluaran',this)">↓ Pengeluaran</button>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <span>Semua Transaksi</span>
+            <span id="rw-count" style="color:var(--ink3)">0 transaksi</span>
+          </div>
+          <div class="tx-list" id="rw-list"></div>
+          <div class="empty" id="rw-empty">
+            <span class="empty-ico">📋</span>
+            Belum ada transaksi tercatat
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LAPORAN ── -->
+      <div class="view" id="view-laporan">
+        <div class="report-grid">
+          <div class="card">
+            <div class="card-title">Kategori Pengeluaran</div>
+            <div id="rpt-out"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Sumber Pemasukan</div>
+            <div id="rpt-in"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem">
+          <div class="card-title">
+            <span>Monitor Budget Bulanan</span>
+            <span id="rpt-pct" style="font-weight:600">—</span>
+          </div>
+          <div class="budget-bar-track"><div class="budget-bar-fill" id="rpt-bar" style="width:0%"></div></div>
+          <div class="budget-meta">
+            <span id="rpt-used">Rp 0 digunakan</span>
+            <span id="rpt-total">Budget belum diset</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ringkasan Bulan Ini</div>
+          <div id="rpt-summary"></div>
+        </div>
+      </div>
+
+      <!-- ── PENGATURAN ── -->
+      <div class="view" id="view-pengaturan">
+        <div class="setting-section">
+          <div class="st-title">Budget Bulanan</div>
+          <div class="budget-row">
+            <input id="s-budget" type="number" placeholder="contoh: 5000000"/>
+            <button onclick="saveBudget()">Simpan</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--ink3);font-family:var(--font-mono);margin-top:8px" id="s-budget-info"></div>
+        </div>
+
+        <div class="setting-section">
+          <div class="st-title">Kategori Pemasukan</div>
+          <div class="cat-chips" id="chips-in"></div>
+          <div class="add-row">
+            <input id="new-in" placeholder="kategori baru..." onkeydown="if(event.key==='Enter')addCat('pemasukan')"/>
+            <button onclick="addCat('pemasukan')">+ Tambah</button>
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <div class="st-title">Kategori Pengeluaran</div>
+          <div class="cat-chips" id="chips-out"></div>
+          <div class="add-row">
+            <input id="new-out" placeholder="kategori baru..." onkeydown="if(event.key==='Enter')addCat('pengeluaran')"/>
+            <button onclick="addCat('pengeluaran')">+ Tambah</button>
+          </div>
+        </div>
+
+        <div class="setting-section">
+          <div class="st-title">Zona Bahaya</div>
+          <button class="danger-btn" onclick="resetData()">Hapus Semua Transaksi</button>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+
+  <!-- ══ MOBILE BOTTOM NAV ══ -->
+  <nav class="mob-nav" id="mob-nav">
+    <button class="mn-item active" id="mn-dashboard" onclick="goView('dashboard',null);mobNav('dashboard')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span class="mn-label">Dasbor</span>
+    </button>
+    <button class="mn-item" id="mn-riwayat" onclick="goView('riwayat',null);mobNav('riwayat')">
+      <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg>
+      <span class="mn-label">Riwayat</span>
+    </button>
+    <button class="mn-item mn-fab" id="mn-catat" onclick="goView('catat',null);mobNav('catat')">
+      <div class="mn-fab-inner">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      </div>
+      <span class="mn-label">Catat</span>
+    </button>
+    <button class="mn-item" id="mn-laporan" onclick="goView('laporan',null);mobNav('laporan')">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="mn-label">Laporan</span>
+    </button>
+    <button class="mn-item" id="mn-pengaturan" onclick="goView('pengaturan',null);mobNav('pengaturan')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      <span class="mn-label">Atur</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-dot green" id="toast-dot"></div>
+  <span id="toast-msg">—</span>
+</div>
+
+<script>
+/* ─ UTILS ─ */
+const $ = id => document.getElementById(id);
+const fmt = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+
+let toastTimer;
+function toast(msg, type='green'){
+  const t=$('toast');
+  $('toast-msg').textContent=msg;
+  $('toast-dot').className='toast-dot '+type;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ─ AUTH ─ */
+const UK='finvault_users', SK='finvault_session';
+const getUsers=()=>{try{return JSON.parse(localStorage.getItem(UK)||'{}')}catch{return{}}};
+const saveUsers=u=>localStorage.setItem(UK,JSON.stringify(u));
+const getSession=()=>localStorage.getItem(SK)||null;
+const setSession=u=>localStorage.setItem(SK,u);
+const clrSession=()=>localStorage.removeItem(SK);
+
+function getUserData(un){
+  try{
+    const d=JSON.parse(localStorage.getItem('finvault_d_'+un)||'null');
+    if(d)return d;
+  }catch{}
+  return{
+    transactions:[],
+    categories:{
+      pemasukan:['Gaji','Freelance','Bonus','Investasi','Transfer Masuk','Hadiah','Lainnya'],
+      pengeluaran:['Makan & Minum','Transport','Belanja','Tagihan','Hiburan','Kesehatan','Pendidikan','Tabungan','Lainnya']
+    },
+    budget:0,
+    keterangan:''
+  };
+}
+function saveUD(un,d){localStorage.setItem('finvault_d_'+un,JSON.stringify(d))}
+
+/* ─ LOGIN TAB ─ */
+function switchTab(tab){
+  $('form-login').style.display=tab==='login'?'block':'none';
+  $('form-reg').style.display=tab==='register'?'block':'none';
+  $('tab-in').className='l-tab'+(tab==='login'?' active':'');
+  $('tab-reg').className='l-tab'+(tab==='register'?' active':'');
+  $('lerr').classList.remove('show');
+}
+function showErr(msg){$('lerr-msg').textContent=msg;$('lerr').classList.add('show')}
+
+function doLogin(){
+  const u=$('l-u').value.trim(), p=$('l-p').value;
+  if(!u||!p){showErr('Username dan password wajib diisi.');return}
+  const us=getUsers();
+  if(!us[u]){showErr('Username tidak ditemukan.');return}
+  if(us[u]!==btoa(p)){showErr('Password salah.');return}
+  setSession(u);enterApp(u);
+}
+function doRegister(){
+  const u=$('r-u').value.trim(), p=$('r-p').value, p2=$('r-p2').value;
+  if(!u||!p||!p2){showErr('Semua kolom wajib diisi.');return}
+  if(u.length<3){showErr('Username minimal 3 karakter.');return}
+  if(p.length<4){showErr('Password minimal 4 karakter.');return}
+  if(p!==p2){showErr('Password tidak cocok.');return}
+  const us=getUsers();
+  if(us[u]){showErr('Username sudah digunakan.');return}
+  us[u]=btoa(p);saveUsers(us);setSession(u);enterApp(u);
+}
+function doLogout(){
+  if(!confirm('Yakin ingin logout?'))return;
+  clrSession();
+  $('page-app').classList.remove('active');
+  $('page-login').classList.add('active');
+  $('l-u').value='';$('l-p').value='';
+  toast('Logout berhasil','gold');
+}
+
+/* ─ APP STATE ─ */
+let CU=null, ST=null, curType='pemasukan', curFilter='semua';
+
+function enterApp(un){
+  CU=un; ST=getUserData(un);
+  $('page-login').classList.remove('active');
+  $('page-app').classList.add('active');
+  $('sb-av').textContent=un.slice(0,2).toUpperCase();
+  $('sb-uname').textContent=un;
+  $('tb-date').textContent=new Date().toLocaleDateString('id-ID',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+  $('ket-inp').value=ST.keterangan||'';
+  $('s-budget').value=ST.budget||'';
+  renderAll();
+}
+function save(){saveUD(CU,ST)}
+
+/* ─ RENDER ALL ─ */
+function renderAll(){updateMetrics();updateCatSel();renderDash();renderRiwayat();renderReport();renderChips();updateBudgetInfo()}
+
+/* ─ MONTH TX ─ */
+function monthTx(){
+  const n=new Date();
+  return ST.transactions.filter(t=>{
+    const d=new Date(t.date);
+    return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();
+  });
+}
+
+/* ─ METRICS ─ */
+function updateMetrics(){
+  const txs=monthTx();
+  const inT=txs.filter(t=>t.type==='pemasukan'), outT=txs.filter(t=>t.type==='pengeluaran');
+  const inV=inT.reduce((a,t)=>a+t.amount,0), outV=outT.reduce((a,t)=>a+t.amount,0);
+  const saldo=inV-outV;
+  $('m-in').textContent=fmt(inV);$('m-in-ct').textContent=inT.length+' transaksi';
+  $('m-out').textContent=fmt(outV);$('m-out-ct').textContent=outT.length+' transaksi';
+  $('m-saldo').textContent=fmt(saldo);
+  $('m-saldo').className='mc-value '+(saldo>=0?'green':'red');
+  $('m-saldo-lbl').textContent=saldo>=0?'surplus bulan ini':'defisit bulan ini';
+}
+
+/* ─ TYPE ─ */
+function setType(t){
+  curType=t;
+  $('btn-in').className='type-btn'+(t==='pemasukan'?' sel-in':'');
+  $('btn-out').className='type-btn'+(t==='pengeluaran'?' sel-out':'');
+  $('btn-save').className='btn-submit '+(t==='pemasukan'?'btn-green':'btn-red');
+  updateCatSel();
+}
+function updateCatSel(){
+  const s=$('f-cat');s.innerHTML='';
+  (ST.categories[curType]||[]).forEach(c=>{
+    const o=document.createElement('option');o.value=c;o.textContent=c;s.appendChild(o);
+  });
+}
+
+/* ─ ADD TX ─ */
+function addTx(){
+  const amt=parseFloat($('f-amt').value);
+  if(!amt||amt<=0){toast('Masukkan jumlah yang valid','red');return}
+  const tx={id:Date.now(),type:curType,amount:amt,
+    category:$('f-cat').value,note:$('f-note').value.trim(),
+    date:new Date().toISOString()
+  };
+  ST.transactions.push(tx);save();
+  $('f-amt').value='';$('f-note').value='';
+  renderAll();
+  toast((curType==='pemasukan'?'↑ Pemasukan ':'↓ Pengeluaran ')+fmt(amt)+' disimpan',curType==='pemasukan'?'green':'red');
+  goView('dashboard',null);
+}
+
+/* ─ TX HTML ─ */
+function txHTML(tx, del=true){
+  const d=new Date(tx.date);
+  const dt=d.toLocaleDateString('id-ID',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const cls=tx.type==='pemasukan'?'in':'out';
+  const ico=tx.type==='pemasukan'?'↑':'↓';
+  const sign=tx.type==='pemasukan'?'+':'−';
+  const delBtn=del?`<button class="tx-del" onclick="delTx(${tx.id})">✕</button>`:'';
+  return`<div class="tx">
+    <div class="tx-icon ${cls}">${ico}</div>
+    <div class="tx-body">
+      <div class="tx-cat">${tx.category}</div>
+      <div class="tx-note">${tx.note||'—'}</div>
+    </div>
+    <div class="tx-right">
+      <div class="tx-amt ${cls}">${sign}${fmt(tx.amount)}</div>
+      <div class="tx-dt">${dt}</div>
+    </div>
+    ${delBtn}
+  </div>`;
+}
+
+function renderDash(){
+  const txs=[...ST.transactions].reverse().slice(0,6);
+  if(!txs.length){$('dash-txlist').innerHTML='';$('dash-empty').style.display='block';return}
+  $('dash-empty').style.display='none';
+  $('dash-txlist').innerHTML=txs.map(t=>txHTML(t,false)).join('');
+}
+
+/* ─ FILTER ─ */
+function setFilter(f, el){
+  curFilter=f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  renderRiwayat();
+}
+
+function renderRiwayat(){
+  let txs=[...ST.transactions].reverse();
+  if(curFilter!=='semua') txs=txs.filter(t=>t.type===curFilter);
+  $('rw-count').textContent=txs.length+' transaksi';
+  if(!txs.length){$('rw-list').innerHTML='';$('rw-empty').style.display='block';return}
+  $('rw-empty').style.display='none';
+  $('rw-list').innerHTML=txs.map((t,i)=>
+    txHTML(t,true).replace('class="tx"','class="tx" style="animation:slideRight 0.3s ease '+(i*0.04)+'s both"')
+  ).join('');
+}
+
+function delTx(id){
+  ST.transactions=ST.transactions.filter(t=>t.id!==id);
+  save();renderAll();toast('Transaksi dihapus','red');
+}
+
+/* ─ REPORT ─ */
+function renderReport(){
+  const txs=monthTx();
+  const inV=txs.filter(t=>t.type==='pemasukan').reduce((a,t)=>a+t.amount,0);
+  const outV=txs.filter(t=>t.type==='pengeluaran').reduce((a,t)=>a+t.amount,0);
+
+  function breakCat(type){
+    const m={};
+    txs.filter(t=>t.type===type).forEach(t=>{m[t.category]=(m[t.category]||0)+t.amount});
+    return Object.entries(m).sort((a,b)=>b[1]-a[1]);
+  }
+  function renderBars(entries,total,cls,elId){
+    const el=$(elId);
+    if(!entries.length){el.innerHTML='<div style="font-size:12px;color:var(--ink4);font-family:var(--font-mono);padding:0.5rem 0">Belum ada data</div>';return}
+    el.innerHTML=entries.slice(0,5).map(([k,v])=>{
+      const pct=total>0?Math.round(v/total*100):0;
+      return`<div class="cat-row">
+        <div class="cat-name">${k}</div>
+        <div class="cat-track"><div class="cat-fill ${cls}" style="width:${pct}%"></div></div>
+        <div class="cat-val">${fmt(v)}</div>
+      </div>`;
+    }).join('');
+  }
+  renderBars(breakCat('pengeluaran'),outV,'red','rpt-out');
+  renderBars(breakCat('pemasukan'),inV,'green','rpt-in');
+
+  const budget=ST.budget||0;
+  const pct=budget>0?Math.min(Math.round(outV/budget*100),100):0;
+  const bar=$('rpt-bar');
+  bar.style.width=pct+'%';
+  bar.style.background=pct<70?'linear-gradient(90deg,var(--green),var(--green-mid))':pct<90?'linear-gradient(90deg,var(--gold),#d4a855)':'linear-gradient(90deg,var(--red),var(--red-mid))';
+  $('rpt-pct').textContent=budget>0?pct+'%':'—';
+  $('rpt-pct').style.color=pct<70?'var(--green)':pct<90?'var(--gold)':'var(--red)';
+  $('rpt-used').textContent=fmt(outV)+' digunakan';
+  $('rpt-total').textContent=budget>0?'Budget: '+fmt(budget):'Budget belum diset';
+
+  const saldo=inV-outV;
+  const now=new Date();
+  $('rpt-summary').innerHTML=`
+    <div class="summary-row"><span class="s-label">Total pemasukan</span><span class="s-val green">${fmt(inV)}</span></div>
+    <div class="summary-row"><span class="s-label">Total pengeluaran</span><span class="s-val red">${fmt(outV)}</span></div>
+    <div class="summary-row"><span class="s-label">Saldo bersih</span><span class="s-val ${saldo>=0?'green':'red'}">${fmt(saldo)}</span></div>
+    <div class="summary-row"><span class="s-label">Jumlah transaksi</span><span class="s-val gold">${txs.length}</span></div>
+    <div class="summary-row"><span class="s-label">Periode</span><span class="s-val">${now.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</span></div>
+  `;
+}
+
+/* ─ SETTINGS ─ */
+function saveKet(){ST.keterangan=$('ket-inp').value;save()}
+function saveBudget(){
+  const v=parseFloat($('s-budget').value);
+  if(!v||v<0){toast('Nominal tidak valid','red');return}
+  ST.budget=v;save();renderReport();updateBudgetInfo();
+  toast('Budget diset: '+fmt(v),'green');
+}
+function updateBudgetInfo(){
+  const el=$('s-budget-info');
+  if(!el)return;
+  el.textContent=ST.budget>0?'Budget aktif: '+fmt(ST.budget):'Belum ada budget diset';
+}
+function renderChips(){
+  ['pemasukan','pengeluaran'].forEach(type=>{
+    const el=$('chips-'+(type==='pemasukan'?'in':'out'));
+    el.innerHTML=(ST.categories[type]||[]).map(c=>
+      `<div class="cat-chip">${c}<button class="chip-del" onclick="rmCat('${type}','${c.replace(/'/g,"\\'")}')">×</button></div>`
+    ).join('');
+  });
+}
+function addCat(type){
+  const id='new-'+(type==='pemasukan'?'in':'out');
+  const v=$(id).value.trim();
+  if(!v)return;
+  if(ST.categories[type].includes(v)){toast('Kategori sudah ada','red');return}
+  ST.categories[type].push(v);save();$(id).value='';
+  renderChips();updateCatSel();toast("Kategori '"+v+"' ditambahkan",'green');
+}
+function rmCat(type,cat){
+  if(cat==='Lainnya'){toast("'Lainnya' tidak dapat dihapus",'red');return}
+  ST.categories[type]=ST.categories[type].filter(c=>c!==cat);
+  save();renderChips();updateCatSel();toast("Kategori dihapus",'red');
+}
+function resetData(){
+  if(!confirm('Hapus semua transaksi? Tidak bisa dibatalkan.'))return;
+  ST.transactions=[];save();renderAll();toast('Semua transaksi dihapus','red');
+}
+
+/* ─ NAV ─ */
+const VIEW_META={
+  dashboard:['Dasbor','Ringkasan keuangan bulan ini'],
+  catat:['Catat Transaksi','Tambah pemasukan atau pengeluaran'],
+  riwayat:['Riwayat','Semua transaksi tercatat'],
+  laporan:['Laporan','Analisis keuangan bulanan'],
+  pengaturan:['Pengaturan','Kelola kategori dan preferensi']
+};
+function goView(name, el){
+  document.querySelectorAll('.nav-it').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  else{
+    const idx=['dashboard','catat','riwayat','laporan','pengaturan'].indexOf(name);
+    document.querySelectorAll('.nav-it')[idx]?.classList.add('active');
+  }
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('view-'+name).classList.add('active');
+  const [t,s]=VIEW_META[name]||['—','—'];
+  $('tb-title').textContent=t;$('tb-sub').textContent=s;
+  // sync mobile bottom nav
+  mobNav(name);
+}
+
+/* ─ MOBILE BOTTOM NAV SYNC ─ */
+function mobNav(name){
+  const ids=['dashboard','riwayat','catat','laporan','pengaturan'];
+  ids.forEach(id=>{
+    const el=$('mn-'+id);
+    if(el) el.classList.toggle('active', id===name);
+  });
+}
+
+/* ─ INIT ─ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    $('loader').style.transition='opacity 0.3s';
+    $('loader').style.opacity='0';
+    setTimeout(()=>$('loader').style.display='none',350);
+    const sess=getSession();
+    if(sess&&getUsers()[sess]) enterApp(sess);
+    else $('page-login').classList.add('active');
+  },900);
+});
+
+['l-u','l-p'].forEach(id=>{$(id)?.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()})});
+['r-u','r-p','r-p2'].forEach(id=>{$(id)?.addEventListener('keydown',e=>{if(e.key==='Enter')doRegister()})});
+</script>
+</body>
+</html>
